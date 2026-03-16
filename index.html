@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>오늘도 힘내세요!</title>
+    <meta name="description" content="세련된 디자인의 첫 번째 아이디어 웹페이지입니다.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    
+    <main class="container">
+        <div class="idea-card">
+            <span class="author">Koreanwine33 Lee</span>
+            <h1 id="motivational-text">오늘도 힘내세요!</h1>
+            <p class="subtitle">환영합니다. 당신의 상상력을 펼쳐보세요</p>
+            <button id="next-btn" class="action-btn">다음 문장 보기</button>
+        </div>
+    </main>
+
+    <script>
+        const sentencesData = [
+            { text: "오늘도 힘내세요!", colorClass: "default" }, // 기본 파란색 (action-btn 자체)
+            { text: "오늘도 해냈어요!", colorClass: "btn-yellow" }, // 노란색
+            { text: "조금씩 나아지고 있어요.", colorClass: "btn-orange" }, // 주황색
+            { text: "이대로 계속 가봅시다.", colorClass: "btn-green" }, // 초록색
+            { text: "마지막 결승점입니다. 이제 조금만 더!", colorClass: "btn-purple" } // 보라색
+        ];
+        
+        let currentIndex = 0;
+        
+        const titleElement = document.getElementById('motivational-text');
+        const nextBtn = document.getElementById('next-btn');
+
+        nextBtn.addEventListener('click', () => {
+            // 새 인덱스 계산 (배열 순회)
+            currentIndex = (currentIndex + 1) % sentencesData.length;
+            
+            // 페이드 아웃 효과 적용
+            titleElement.classList.add('fade-out');
+            
+            // 버튼 색상 변경 로직 준비
+            const nextData = sentencesData[currentIndex];
+            
+            // 기존에 추가된 모든 동적 색상 클래스 초기화
+            nextBtn.classList.remove('btn-yellow', 'btn-orange', 'btn-green', 'btn-purple');
+            
+            // 새로운 색상 클래스 부여 (default가 아니면)
+            if (nextData.colorClass !== "default") {
+                nextBtn.classList.add(nextData.colorClass);
+            }
+            
+            // 페이드 아웃이 끝난 후 텍스트 변경 및 페이드 인
+            setTimeout(() => {
+                titleElement.textContent = nextData.text;
+                titleElement.classList.remove('fade-out');
+            }, 400); // CSS 트랜지션 시간과 일치하는 400ms
+        });
+    </script>
+</body>
+</html>
