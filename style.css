@@ -1,12 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&display=swap');
 
 :root {
-    --primary-color: #4f46e5;
-    --secondary-color: #0ea5e9;
-    --bg-light: #f8fafc;
-    --card-bg: rgba(255, 255, 255, 0.6);
+    --primary-color: #4ade80; /* 연한 녹색 (Green 400) */
+    --secondary-color: #14532d; /* 어두운 녹색 (Green 900) */
     --text-main: #1e293b;
-    --text-muted: #64748b;
+    --text-muted: #475569;
 }
 
 * {
@@ -17,232 +15,358 @@
 
 body {
     font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    /* 밝은 회색 계열의 부드러운 그라데이션 */
-    background: linear-gradient(135deg, #e2e8f0 0%, #f1f5f9 50%, #e2e8f0 100%);
     color: var(--text-main);
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    position: relative;
+    flex-direction: column; /* 3구역 구조를 위한 flex 구성 */
 }
 
-/* 밝은 톤에 어울리는 글로우 효과 */
+/* 1. 헤더 구역 (어두운 녹색 배경) */
+.app-header {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #166534 100%);
+    color: white;
+    padding: 1.2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
+
+.logo h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* 상단 내비게이션 메뉴 영역 */
+.nav-menu ul {
+    list-style: none;
+    display: flex;
+    gap: 3rem; /* 각 메뉴 사이의 적당한 간격(여백) 부여 */
+    align-items: center;
+}
+
+.nav-menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: opacity 0.3s ease, border-bottom 0.3s ease;
+    padding-bottom: 0.3rem;
+}
+
+.nav-menu a:hover {
+    opacity: 0.85;
+    border-bottom: 2px solid white;
+}
+
+/* 2. 본문 구역 (중앙 정렬 및 배경) */
+.app-main {
+    flex: 1; /* 남은 공간 모두 차지 */
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 50%, #f1f5f9 100%);
+    overflow: hidden; /* 스크롤 없이 한 페이지에 고정 */
+}
+
+/* 선명한 글로우 애니메이션 (배경 빛) */
 .glow {
     position: absolute;
-    width: 60vw;
-    height: 60vw;
+    width: 40vw; /* 크기 축소 */
+    height: 40vw;
     border-radius: 50%;
-    filter: blur(120px);
+    filter: blur(80px);
     opacity: 0.3;
-    z-index: -1;
-    animation: move-glow 25s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 0;
+    animation: move-glow 20s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .glow-1 {
-    top: -20%;
+    top: -10%;
     left: -10%;
-    background: rgba(224, 231, 255, 0.8);
-    /* 아주 옅은 인디고 */
+    background: rgba(74, 222, 128, 0.5);
 }
 
 .glow-2 {
-    bottom: -20%;
+    bottom: -10%;
     right: -10%;
-    background: rgba(243, 232, 255, 0.8);
-    /* 아주 옅은 퍼플 */
-    animation-delay: -12s;
+    background: rgba(45, 212, 191, 0.5);
+    animation-delay: -10s;
 }
 
 @keyframes move-glow {
-    0% {
-        transform: translate(0, 0) scale(1);
-    }
-
-    100% {
-        transform: translate(5%, 5%) scale(1.05);
-    }
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(5%, 5%) scale(1.05); }
 }
 
-/* 메인 컨테이너 */
+/* 첫 번째 핵심 기능 섹션 */
+.feature-section {
+    flex: 1.2; /* 조금 더 넓게 배분 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+.feature-section .section-title {
+    font-size: 1.5rem; /* 제목 크기 축소 */
+    margin-bottom: 1rem;
+    color: var(--secondary-color);
+    font-weight: 800;
+}
+
 .container {
     perspective: 1000px;
     z-index: 1;
 }
 
-/* 밝은 유리 질감(Light Glassmorphism) 카드 */
+/* 메인 카드 (Glassmorphism & 컴팩트화) */
 .idea-card {
-    background: var(--card-bg);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    padding: 4rem;
-    border-radius: 2rem;
-    border: 1px solid rgba(255, 255, 255, 0.8);
-    box-shadow:
-        0 20px 40px -10px rgba(100, 116, 139, 0.15),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 2.5rem; /* 패딩 축소 */
+    border-radius: 1.5rem;
+    border: 2px solid rgba(255, 255, 255, 1);
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
     text-align: center;
     transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    cursor: pointer;
-    min-width: 500px;
+    min-width: 450px;
 }
 
 .idea-card:hover {
-    transform: translateY(-8px) rotateX(4deg);
-    box-shadow:
-        0 30px 60px -12px rgba(100, 116, 139, 0.2),
-        inset 0 0 0 1px #ffffff;
+    transform: translateY(-8px) rotateX(3deg);
+    box-shadow: 
+        0 30px 60px -12px rgba(15, 23, 42, 0.12),
+        inset 0 0 0 2px #ffffff;
 }
 
 .author {
     display: block;
-    font-size: 0.875rem;
+    font-size: 0.8rem;
     text-transform: uppercase;
     letter-spacing: 0.2em;
-    color: var(--primary-color);
-    font-weight: 700;
-    margin-bottom: 2rem;
-    opacity: 0.9;
-}
-
-/* 화이트 톤 글자가 밝은 배경에서도 잘 보이도록 세밀한 그림자와 그라데이션 박스 적용 */
-h1 {
-    font-size: 40px;
+    color: var(--secondary-color);
     font-weight: 800;
-    margin-bottom: 1.5rem;
-    color: #ffffff;
-    letter-spacing: -0.02em;
-    /* 밝은 배경에서 화이트 텍스트 시인성을 높이는 고급 텍스트 그림자 */
-    text-shadow:
-        0 2px 10px rgba(0, 0, 0, 0.15),
-        0 4px 20px rgba(79, 70, 229, 0.2);
-    /* 텍스트 돋보이게 하는 인라인 그라데이션 밴드 추가 */
-    background: linear-gradient(to right, rgba(79, 70, 229, 0.8), rgba(14, 165, 233, 0.8));
-    padding: 1rem 2rem;
-    border-radius: 1rem;
-    display: inline-block;
-    box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.3);
-    /* 부드러운 텍스트 변경을 위한 트랜지션 필드 추가 */
-    transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+    margin-bottom: 1rem;
 }
 
-/* 텍스트가 바뀔 때 잠시 사라지는 효과 */
+/* 40px 화이트 타이틀 + 그라데이션 박스 */
+h1 {
+    font-size: 32px; /* 폰트 크기 약간 축소 */
+    font-weight: 800;
+    margin-bottom: 1rem;
+    color: #ffffff;
+    background: linear-gradient(to right, var(--secondary-color), var(--primary-color));
+    padding: 1rem 2rem;
+    border-radius: 1.2rem;
+    display: inline-block;
+    box-shadow: 0 8px 20px -5px rgba(22, 101, 52, 0.3);
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
 .fade-out {
     opacity: 0;
-    transform: translateY(5px);
+    transform: translateY(8px);
 }
 
 .subtitle {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     color: var(--text-muted);
-    font-weight: 400;
+    font-weight: 500;
     line-height: 1.6;
     margin-bottom: 2rem;
 }
 
-/* 눈에 띄는 파란색 액션 버튼 */
+/* 동적 버튼 공통 속성 */
 .action-btn {
-    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-    color: white;
     font-family: inherit;
-    font-size: 1.1rem;
-    font-weight: 600;
-    padding: 1rem 2.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 1rem 3rem;
     border: none;
     border-radius: 9999px;
-    /* 완전한 둥근 모서리 */
     cursor: pointer;
-    box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.39);
     transition: all 0.3s ease;
     outline: none;
 }
 
-.action-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
-    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-}
-
 .action-btn:active {
     transform: translateY(1px);
-    box-shadow: 0 2px 10px rgba(37, 99, 235, 0.3);
 }
 
-/* 동적 버튼 색상 기능 */
+/* 연녹색 테마 버튼 (기본: 연한 녹색 / 호버: 어두운 보조 색상) */
+.action-btn.default {
+    background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+    color: #064e3b; /* 가독성을 위한 어두운 글자색 */
+    box-shadow: 0 8px 20px -5px rgba(34, 197, 94, 0.5);
+}
+.action-btn.default:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #064e3b 100%);
+    color: white; /* 호버 시 어두운 배경에 흰 글자 */
+    box-shadow: 0 12px 25px -5px rgba(22, 101, 52, 0.6);
+}
 
-/* 1. 기본 색상: 파란색 (위에서 action-btn 자체에 이미 선언됨) */
-
-/* 2. 노란색 버튼 ("오늘도 해냈어요!") */
+/* 노란색 버튼 */
 .btn-yellow {
     background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
-    box-shadow: 0 4px 14px 0 rgba(234, 179, 8, 0.39);
+    color: white;
+    box-shadow: 0 8px 20px -5px rgba(234, 179, 8, 0.5);
 }
-
 .btn-yellow:hover {
-    background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%);
-    box-shadow: 0 6px 20px rgba(234, 179, 8, 0.5);
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #064e3b 100%);
+    box-shadow: 0 12px 25px -5px rgba(22, 101, 52, 0.6);
 }
 
-.btn-yellow:active {
-    box-shadow: 0 2px 10px rgba(234, 179, 8, 0.3);
-}
-
-/* 3. 주황색 버튼 ("조금씩 나아지고 있어요.") */
+/* 주황색 버튼 */
 .btn-orange {
     background: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
-    box-shadow: 0 4px 14px 0 rgba(249, 115, 22, 0.39);
+    color: white;
+    box-shadow: 0 8px 20px -5px rgba(249, 115, 22, 0.5);
 }
-
 .btn-orange:hover {
-    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
-    box-shadow: 0 6px 20px rgba(249, 115, 22, 0.5);
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #064e3b 100%);
+    box-shadow: 0 12px 25px -5px rgba(22, 101, 52, 0.6);
 }
 
-.btn-orange:active {
-    box-shadow: 0 2px 10px rgba(249, 115, 22, 0.3);
-}
-
-/* 4. 초록색 버튼 ("이대로 계속 가봅시다.") */
+/* 초록색 버튼 유지 */
 .btn-green {
-    background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
-    box-shadow: 0 4px 14px 0 rgba(34, 197, 94, 0.39);
+    background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+    color: white;
+    box-shadow: 0 8px 20px -5px rgba(16, 185, 129, 0.5);
 }
-
 .btn-green:hover {
-    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
-    box-shadow: 0 6px 20px rgba(34, 197, 94, 0.5);
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #064e3b 100%);
+    box-shadow: 0 12px 25px -5px rgba(22, 101, 52, 0.6);
 }
 
-.btn-green:active {
-    box-shadow: 0 2px 10px rgba(34, 197, 94, 0.3);
-}
-
-/* 5. 보라색 버튼 ("마지막 결승점입니다. 이제 조금만 더!") */
+/* 보라색 버튼 */
 .btn-purple {
     background: linear-gradient(135deg, #c084fc 0%, #a855f7 100%);
-    box-shadow: 0 4px 14px 0 rgba(168, 85, 247, 0.39);
+    color: white;
+    box-shadow: 0 8px 20px -5px rgba(168, 85, 247, 0.5);
 }
-
 .btn-purple:hover {
-    background: linear-gradient(135deg, #a855f7 0%, #9333ea 100%);
-    box-shadow: 0 6px 20px rgba(168, 85, 247, 0.5);
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #064e3b 100%);
+    box-shadow: 0 12px 25px -5px rgba(22, 101, 52, 0.6);
 }
 
-.btn-purple:active {
-    box-shadow: 0 2px 10px rgba(168, 85, 247, 0.3);
+/* 두 번째 사용자 후기 섹션 (컴팩트화) */
+.review-section {
+    flex: 0.8; /* 약간 더 좁게 배분 */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem 2rem;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+    z-index: 1;
+    border-top: 1px solid rgba(255, 255, 255, 0.5);
 }
 
-/* 모바일 대응 */
+.section-title {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--secondary-color);
+    margin-bottom: 1.5rem;
+}
+
+.review-container {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    flex-wrap: wrap; /* 창이 좁아지면 아래로 떨어지게 */
+}
+
+.review-card {
+    background: white;
+    flex: 1;
+    min-width: 250px;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    display: flex;
+    gap: 1rem;
+    align-items: center; /* 가로 정렬로 변경하여 높이 절약 */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.review-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px -10px rgba(0, 0, 0, 0.12);
+}
+
+.reviewer-img {
+    width: 50px; /* 크기 축소 */
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--primary-color); /* 프로필 사진 테두리 연녹색 포인트 */
+}
+
+.review-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.review-text {
+    font-size: 0.9rem;
+    color: var(--text-main);
+    line-height: 1.6;
+    margin-bottom: 0.5rem;
+    font-style: italic; /* 인용구 느낌 */
+}
+
+.reviewer-name {
+    font-weight: 700;
+    color: var(--secondary-color);
+    font-size: 0.95rem;
+    margin-bottom: 0.2rem;
+}
+
+.reviewer-role {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* 3. 푸터 구역 (회색 배경) */
+.app-footer {
+    background-color: #475569; /* 깔끔하고 안정적인 Slate Grey */
+    color: #f8fafc; /* 밝은 회백색 글짜 */
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    z-index: 10;
+    box-shadow: 0 -4px 10px rgba(0,0,0,0.05);
+}
+
+/* 모바일 화면 대응 */
 @media (max-width: 640px) {
     .idea-card {
-        padding: 2.5rem 1.5rem;
+        padding: 3rem 1.5rem;
         width: 90vw;
         min-width: auto;
     }
-
     h1 {
-        font-size: 32px;
-        padding: 0.8rem 1.5rem;
+        font-size: 28px;
+        padding: 1rem 1.5rem;
+    }
+    .action-btn {
+        padding: 1rem 2rem;
     }
 }
