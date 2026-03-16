@@ -1,10 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
 
 :root {
     --primary-color: #4ade80; /* 연한 녹색 (Green 400) */
     --secondary-color: #14532d; /* 어두운 녹색 (Green 900) */
     --text-main: #1e293b;
     --text-muted: #475569;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 * {
@@ -14,7 +18,9 @@
 }
 
 body {
-    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     color: var(--text-main);
     min-height: 100vh;
     display: flex;
@@ -38,6 +44,14 @@ body {
     font-weight: 800;
     letter-spacing: 0.05em;
     text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.header-icon {
+    font-size: 1.4rem;
+    color: white; /* 제목 색상과 동일하게 설정 */
 }
 
 /* 상단 내비게이션 메뉴 영역 */
@@ -208,7 +222,7 @@ h1 {
     box-shadow: 0 8px 20px -5px rgba(34, 197, 94, 0.5);
 }
 .action-btn.default:hover {
-    transform: translateY(-3px);
+    transform: translateY(-3px) scale(1.05);
     background: linear-gradient(135deg, var(--secondary-color) 0%, #064e3b 100%);
     color: white; /* 호버 시 어두운 배경에 흰 글자 */
     box-shadow: 0 12px 25px -5px rgba(22, 101, 52, 0.6);
@@ -221,7 +235,7 @@ h1 {
     box-shadow: 0 8px 20px -5px rgba(234, 179, 8, 0.5);
 }
 .btn-yellow:hover {
-    transform: translateY(-3px);
+    transform: translateY(-3px) scale(1.05);
     background: linear-gradient(135deg, var(--secondary-color) 0%, #064e3b 100%);
     box-shadow: 0 12px 25px -5px rgba(22, 101, 52, 0.6);
 }
@@ -233,7 +247,7 @@ h1 {
     box-shadow: 0 8px 20px -5px rgba(249, 115, 22, 0.5);
 }
 .btn-orange:hover {
-    transform: translateY(-3px);
+    transform: translateY(-3px) scale(1.05);
     background: linear-gradient(135deg, var(--secondary-color) 0%, #064e3b 100%);
     box-shadow: 0 12px 25px -5px rgba(22, 101, 52, 0.6);
 }
@@ -245,7 +259,7 @@ h1 {
     box-shadow: 0 8px 20px -5px rgba(16, 185, 129, 0.5);
 }
 .btn-green:hover {
-    transform: translateY(-3px);
+    transform: translateY(-3px) scale(1.05);
     background: linear-gradient(135deg, var(--secondary-color) 0%, #064e3b 100%);
     box-shadow: 0 12px 25px -5px rgba(22, 101, 52, 0.6);
 }
@@ -257,7 +271,7 @@ h1 {
     box-shadow: 0 8px 20px -5px rgba(168, 85, 247, 0.5);
 }
 .btn-purple:hover {
-    transform: translateY(-3px);
+    transform: translateY(-3px) scale(1.05);
     background: linear-gradient(135deg, var(--secondary-color) 0%, #064e3b 100%);
     box-shadow: 0 12px 25px -5px rgba(22, 101, 52, 0.6);
 }
@@ -355,18 +369,79 @@ h1 {
     box-shadow: 0 -4px 10px rgba(0,0,0,0.05);
 }
 
-/* 모바일 화면 대응 */
-@media (max-width: 640px) {
+/* 모바일 및 태블릿 대응 (768px 이하) */
+@media (max-width: 768px) {
+    /* 1. 헤더 메뉴 세로 적층 및 중앙 정렬 */
+    .app-header {
+        flex-direction: column;
+        gap: 1.5rem;
+        padding: 2rem;
+        text-align: center;
+    }
+
+    .logo h2 {
+        justify-content: center;
+    }
+
+    .nav-menu ul {
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+
+    .nav-menu a {
+        font-size: 1rem;
+    }
+
+    /* 2. 본문 구역: 자연스러운 세로 정렬 및 스크롤 허용 */
+    .app-main {
+        overflow-y: auto; /* 내용이 많아지면 스크롤 허용 */
+        display: block; /* Flex-column에서 Block으로 변경하여 자연스럽게 흐르도록 */
+    }
+
+    .feature-section, .review-section {
+        flex: none;
+        min-height: auto;
+        padding: 4rem 1.5rem;
+    }
+
+    /* 컨텐츠 크기 조정 */
     .idea-card {
-        padding: 3rem 1.5rem;
-        width: 90vw;
         min-width: auto;
+        width: 100%;
+        padding: 2.5rem 1.5rem;
     }
+
     h1 {
-        font-size: 28px;
-        padding: 1rem 1.5rem;
+        font-size: 20px; /* 모바일 가독성을 위해 폰트 크기 축소 */
+        padding: 0.8rem 1.2rem;
+        line-height: 1.4;
     }
+
+    .subtitle {
+        font-size: 0.95rem; /* 서브타이틀 크기 축소 */
+        margin-bottom: 1.5rem;
+    }
+
     .action-btn {
-        padding: 1rem 2rem;
+        width: 100%;
+        max-width: 320px; /* 조금 더 넓게 조정 */
+        padding: 1.2rem 2rem; /* 손가락으로 누르기 좋은 높이 확보 */
+        font-size: 1.1rem;
+    }
+
+    /* 후기 카드 조정 */
+    .review-container {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .review-card {
+        flex-direction: column; /* 모바일에서는 후기 사진 상단 중앙 배치 */
+        text-align: center;
+        padding: 2rem;
+    }
+
+    .reviewer-img {
+        margin: 0 auto;
     }
 }

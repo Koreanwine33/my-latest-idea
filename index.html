@@ -1,23 +1,26 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>나의 첫 서비스</title>
     <meta name="description" content="세련된 디자인의 첫 번째 아이디어 웹페이지입니다.">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
+
 <body>
     <!-- 1. 헤더 구역 -->
     <header class="app-header">
         <div class="logo">
-            <h2>나의 첫 서비스</h2>
+            <h2><i class="fas fa-star header-icon"></i>나의 첫 서비스</h2>
         </div>
         <nav class="nav-menu">
             <ul>
-                <li><a href="#">소개</a></li>
-                <li><a href="#">기능</a></li>
-                <li><a href="#">문의</a></li>
+                <li><a href="#feature">소개</a></li>
+                <li><a href="#reviews">기능</a></li>
+                <li><a href="#footer">문의</a></li>
             </ul>
         </nav>
     </header>
@@ -26,9 +29,9 @@
     <main class="app-main">
         <div class="glow glow-1"></div>
         <div class="glow glow-2"></div>
-        
+
         <!-- 섹션 1: 핵심 기능 소개 -->
-        <section class="feature-section">
+        <section id="feature" class="feature-section">
             <h2 class="section-title">핵심 기능 소개</h2>
             <div class="container">
                 <div class="idea-card">
@@ -41,14 +44,15 @@
         </section>
 
         <!-- 섹션 2: 사용자 후기 -->
-        <section class="review-section">
+        <section id="reviews" class="review-section">
             <h2 class="section-title">사용자 후기</h2>
             <div class="review-container">
                 <!-- 후기 1 -->
                 <div class="review-card">
                     <img src="https://i.pravatar.cc/150?img=11" alt="김개발 프로필" class="reviewer-img">
                     <div class="review-content">
-                        <p class="review-text">"이 버튼을 누르는 것만으로도 하루를 활기차게 시작할 수 있어요. 아름다운 디자인과 부드러운 애니메이션이 정말 마음에 듭니다."</p>
+                        <p class="review-text">"이 버튼을 누르는 것만으로도 하루를 활기차게 시작할 수 있어요. 아름다운 디자인과 부드러운 애니메이션이 정말 마음에 듭니다."
+                        </p>
                         <h4 class="reviewer-name">김개발</h4>
                         <span class="reviewer-role">프론트엔드 개발자</span>
                     </div>
@@ -80,26 +84,26 @@
             { text: "이대로 계속 가봅시다.", colorClass: "btn-green" }, // 초록색
             { text: "마지막 결승점입니다. 이제 조금만 더!", colorClass: "btn-purple" } // 보라색
         ];
-        
+
         let currentIndex = 0;
-        
+
         const titleElement = document.getElementById('motivational-text');
         const nextBtn = document.getElementById('next-btn');
 
         nextBtn.addEventListener('click', () => {
             // 새 인덱스 계산 (배열 순회)
             currentIndex = (currentIndex + 1) % sentencesData.length;
-            
+
             // 페이드 아웃 효과 적용
             titleElement.classList.add('fade-out');
-            
+
             // 버튼 색상 변경을 위해 기존에 추가된 모든 동적 색상 클래스 초기화
             nextBtn.classList.remove('default', 'btn-yellow', 'btn-orange', 'btn-green', 'btn-purple');
-            
+
             // 새로운 데이터와 색상 클래스 부여
             const nextData = sentencesData[currentIndex];
             nextBtn.classList.add(nextData.colorClass);
-            
+
             // 페이드 아웃이 끝난 후 텍스트 변경 및 페이드 인
             setTimeout(() => {
                 titleElement.textContent = nextData.text;
@@ -108,4 +112,5 @@
         });
     </script>
 </body>
+
 </html>
